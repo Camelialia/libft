@@ -14,12 +14,12 @@
 
 void *ft_memmove(void *dest, const void *src, size_t n)
 {
-	char *ptr;
-	unsigned const char *ptr_src;
+	unsigned char *ptr;
+	const unsigned char *ptr_src;
 	size_t i;
 	
 	ptr = dest;
-	ptr_src = (unsigned const char*)src;
+	ptr_src = src;
 	i = 0;
 	if(dest > src && dest < (src + n))
 	{
@@ -37,7 +37,7 @@ void *ft_memmove(void *dest, const void *src, size_t n)
 			i++;
 		}
 	}
-	return(ptr);
+	return (dest);
 }
 
 // int	main(void)

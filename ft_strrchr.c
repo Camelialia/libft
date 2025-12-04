@@ -14,15 +14,16 @@
 
 char	*ft_strrchr(const char *s, int c)
 {
-	char	*haystack;
+	char	*p;
 	int		i;
 
-	haystack = (char *)s;
-	i = ft_strlen(haystack);
-	while (i > 0 && haystack[i] != (char)c)
+	p = (char *)s;
+	i = ft_strlen(p);
+	while (i >= 0)
+	{
+		if (p[i] == (char)c)
+			return (&p[i]);
 		i--;
-	if (haystack[i] == (char)c)
-		return (haystack + i);
-	else
-		return (0);
+	}
+	return (NULL);
 }

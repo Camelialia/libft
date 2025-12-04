@@ -14,8 +14,8 @@
 
 void *ft_memcpy(void *dest, const void *src, size_t n)
 {
-	char *ptr;
-	const char *ptr_src;
+	unsigned char *ptr;
+	const unsigned char *ptr_src;
 	size_t i;
 
 	ptr = dest;
@@ -23,10 +23,8 @@ void *ft_memcpy(void *dest, const void *src, size_t n)
 	i = 0;
 	while (i < n)
 	{
-		*ptr = *ptr_src;
+		ptr[i] = ptr_src[i];
 		i++;
-		ptr++;
-		ptr_src++;
 	}
-	return(dest);
+	return (dest);
 }
