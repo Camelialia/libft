@@ -25,23 +25,13 @@ size_t	ft_strlcat(char *dst, const char *src, size_t size)
 	{
 		dst_len++;
 	}
+	if (dst_len == size)
+		return (size + src_len);
 	while (src[i] && dst_len + i < size - 1)
 	{
 		dst[dst_len + i] = src[i];
 		i++;
 	}
-	if (size > 0)
-		dst[dst_len + i] = '\0';
+	dst[dst_len + i] = '\0';
 	return (dst_len + src_len);
 }
-
-// int	main(void)
-// {
-// 	char	dst[5] = "hello";
-// 	char	*src;
-
-// 	src = "coucou";
-// 	ft_strlcat(dst, src, 12);
-// 	printf("string copiee = %s", dst);
-// 	return (0);
-// }

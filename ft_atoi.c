@@ -19,13 +19,14 @@ int	ft_atoi(const char *nptr)
 	int	result;
 
 	i = 0;
-	sign = 0;
+	sign = 1;
 	result = 0;
-	while (nptr[i] == ' ')
+	while (nptr[i] == ' ' || (nptr[i] >= 9 && nptr[i] <= 13))
 		i++;
-	if (nptr[i] == '-')
+	if (nptr[i] == '-' || nptr[i] == '+')
 	{
-		sign--;
+		if (nptr[i] == '-')
+            		sign = -1;
 		i++;
 	}
 	while (nptr[i] >= 48 && nptr[i] <= 57)
@@ -33,14 +34,5 @@ int	ft_atoi(const char *nptr)
 		result = result * 10 + (nptr[i] - 48);
 		i++;
 	}
-	if (sign < 0)
-		result = -result;
-	return (result);
+	return (result * sign);
 }
-
-// int	main(void)
-// {
-// 	char	*test = " -4 a";
-// 	printf("%d ", ft_atoi(test));
-// 	printf("%d", atoi(test));
-// }

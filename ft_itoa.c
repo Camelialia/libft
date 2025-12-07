@@ -14,33 +14,52 @@
 
 static int count_len(int n)
 {
-    int len;
+	int len;
 
-    len = 0;
-    while(n > 10)
-    {
-        n = n / 10;
-        len++;    
-    }
-    return(len);
+	len = 0;
+	if (n <= 0)
+		len = 1;
+	if (n < 0)
+        	n = -n;
+    	while(n >= 10)
+    	{
+        	n = n / 10;
+        	len++;    
+    	}
+    	return(len);
 }
 
 char    *ft_itoa(int n)
 {
-    char *s;
-    int len;
-    int i;
+	char *s;
+	int len;
+	int i;
 
-    len = count_len(n);
-    i = len;
-    s = malloc(sizeof(char) * (len + 1));
-    while(n > 10)
-    {
-        s[i] = (n % 10) + '0';
-        n = n / 10;
-        i--;
-    }
-    s[0] = n + '0';
-    s[len + 1] = '\0';
-    return(s);
+	len = count_len(n);
+	i = len - 1;
+	s = malloc(sizeof(char) * (len + 1));
+	if (!s)
+		return (NULL);
+	if (n < 0)
+	{
+		n = -n;
+		s[0] = '-';
+		while(i > 0)
+        	{
+                	s[i] = (n % 10) + '0';
+                	n = n / 10;
+                	i--;
+        	}
+	}
+	else
+	{
+		while(i >= 0)
+    		{
+        		s[i] = (n % 10) + '0';
+        		n = n / 10;
+			i--;
+    		}
+	}
+	s[len] = '\0';
+	return(s);
 }

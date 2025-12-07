@@ -12,14 +12,14 @@
 
 #include "libft.h"
 
-int	ft_is(char s, char *set)
+static int	ft_is(char c, char *set)
 {
 	int	i;
 
 	i = 0;
 	while (set[i])
 	{
-		if (s == set[i])
+		if (c == set[i])
 			return (1);
 		i++;
 	}
@@ -34,6 +34,8 @@ char	*ft_strtrim(char const *s1, char const *set)
 	char	*ptr;
 	int		len;
 
+	if (!s1 || !set)
+        	return NULL;
 	i = 0;
 	len = ft_strlen((char *)s1);
 	while (ft_is(s1[i], (char *)set) == 1)
@@ -47,8 +49,3 @@ char	*ft_strtrim(char const *s1, char const *set)
 	ptr = ft_substr(s1, start, end - start);
 	return (ptr);
 }
-
-// int	main(void)
-// {
-// 	printf("%s", ft_strtrim("abc hello abc", "abc"));
-// }

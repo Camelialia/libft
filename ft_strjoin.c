@@ -12,16 +12,6 @@
 
 #include "libft.h"
 
-// int	ft_strlen(char *str)
-// {
-// 	int	i;
-
-// 	i = 0;
-// 	while (str[i])
-// 		i++;
-// 	return (i);
-// }
-
 char	*ft_strjoin(char const *s1, char const *s2)
 {
 	char	*ptr;
@@ -29,6 +19,8 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	int		j;
 	int		size;
 
+	if (!s1 || !s2)
+		return (NULL);
 	size = ft_strlen((char *)s1) + ft_strlen((char *)s2);
 	ptr = malloc(sizeof(char) * (size + 1));
 	if (!ptr)
@@ -48,8 +40,3 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	ptr[i + j] = '\0';
 	return (ptr);
 }
-
-// int	main(void)
-// {
-// 	printf("%s", ft_strjoin("Hello ", "World"));
-// }

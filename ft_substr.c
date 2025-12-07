@@ -15,18 +15,27 @@
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
 	size_t	i;
+	size_t	s_len;
 	char	*ptr;
 
 	i = 0;
-	ptr = malloc(sizeof(char) * len);
+	if (!s)
+		return (NULL);
+	s_len = ft_strlen(s);
+	if (start >= s_len)
+		return (ft_strdup(""));
+	if (len > s_len - start)
+		len = s_len - start;
+	ptr = malloc(sizeof(char) * (len + 1));
 	if (!ptr)
 		return (NULL);
 	while (i < len)
 	{
 		ptr[i] = s[start];
-		i++;
 		start++;
+		i++;
 	}
+	ptr[i] = '\0';
 	return (ptr);
 }
 

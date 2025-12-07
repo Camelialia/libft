@@ -21,7 +21,7 @@ void	ft_bzero(void *s, size_t n)
 	i = 0;
 	while (i < n)
 	{
-		*ptr = '\0';
+		*ptr = 0;
 		ptr++;
 		i++;
 	}

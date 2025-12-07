@@ -14,46 +14,23 @@
 
 char	*ft_strnstr(const char *big, const char *little, size_t len)
 {
-	size_t		size;
-	size_t		count;
-	const char	*ptr_big;
-	const char	*ptr_little;
-	const char	*ptr;
+    size_t i;
+    size_t j;
+    size_t little_len;
 
-	count = 0;
-	ptr_big = big;
-	ptr_little = little;
-	size = ft_strlen((char *)little);
-	if (size == 0)
-		return ((char *)big);
-	if (len > ft_strlen(big))
-		len = ft_strlen(big);
-	while (len > 0)
-	{
-		if (*ptr_big == *ptr_little)
-		{
-			ptr = ptr_big;
-			while (size > 0)
-			{
-				if (*ptr_big == *ptr_little)
-					count++;
-				size--;
-				ptr_big++;
-				ptr_little++;
-			}
-			size = ft_strlen((char *)little);
-			ptr_big = ptr;
-			if (count == (ft_strlen((char *)little)))
-				return ((char *)ptr);
-			count = 0;
-		}
-		ptr_big++;
-		len--;
-	}
-	return (NULL);
+    little_len = ft_strlen(little);
+    if (little_len == 0)
+        return (char *)big;
+
+    i = 0;
+    while (i < len && big[i])
+    {
+        j = 0;
+        while (i + j < len && big[i + j] && little[j] && big[i + j] == little[j])
+            j++;
+        if (j == little_len)
+            return (char *)(big + i);
+        i++;
+    }
+    return NULL;
 }
-
-// int	main(void)
-// {
-// 	printf("%s", ft_strnstr("Bonjour je suis Camelia", "Camelia", 50));
-// }

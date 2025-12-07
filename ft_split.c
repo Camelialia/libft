@@ -14,9 +14,12 @@
 
 static int	len_word(char const *s, char c, int k)
 {
-	while (s[k] != c)
+	int	start;
+
+	start = k;
+	while (s[k] && s[k] != c)
 		k++;
-	return (k);
+	return (k - start);
 }
 
 static int	count_words(char const *s, char c)
@@ -26,15 +29,16 @@ static int	count_words(char const *s, char c)
 
 	i = 0;
 	count_words = 0;
-	if (s == NULL)
+	if (!s)
 		return (0);
-	while (s[i] == c)
-		i++;
 	while (s[i])
 	{
-		if ((s[i] == c && s[i + 1] != c) || s[i + 1] == '\0')
+		while (s[i] && s[i] == c)
+                	i++;
+		if (s[i] && s[i] != c)
 			count_words++;
-		i++;
+		while (s[i] && s[i] != c)
+                	i++;
 	}
 	return (count_words);
 }
@@ -61,39 +65,32 @@ char	**ft_split(char const *s, char c)
 	int		i;
 	int		k;
 
+	if(!s)
+		return(NULL);
 	i = 0;
 	k = 0;
 	count = count_words(s, c);
 	ptr = malloc(sizeof(char *) * (count + 1));
 	if (!ptr)
 		return (NULL);
-	if (s != NULL)
-	{
-		while (s[k] == c)
-			k++;
-	}
 	while (i < count)
 	{
+		while (s[k] && s[k] == c)
+			k++;
 		ptr[i] = malloc(sizeof(char) * (len_word(s, c, k) + 1));
+        	if (!ptr[i])
+        	{
+            		while (i > 0)
+			{
+				i--;
+                		free(ptr[i]);
+			}
+            		free(ptr);
+            		return (NULL);
+        	}
 		k = fill(ptr, s, c, i, k);
 		i++;
-		while (s[k] == c)
-			k++;
 	}
 	ptr[i] = NULL;
 	return (ptr);
 }
-
-// int	main(void)
-// {
-// 	char	*s = "   Hello 42  School   ";
-// 	char	c = ' ';
-// 	char	**ptr = ft_split(s, c);
-// 	int	i = 0;
-
-// 	while(ptr[i])
-// 	{
-// 		printf("%s \n", ptr[i]);
-// 		i++;
-// 	}
-// }

@@ -12,43 +12,17 @@
 
 #include "libft.h"
 
-void	ft_bzero(void *s, size_t n)
-{
-	unsigned char	*ptr;
-	size_t			i;
-
-	ptr = s;
-	i = 0;
-	while (i < n)
-	{
-		*ptr = '\0';
-		ptr++;
-		i++;
-	}
-}
-
-void	*ft_calloc(size_t nmemb, size_t size)
+void	*ft_calloc(size_t count, size_t size)
 {
 	void	*ptr;
 
-	if (size != 0 && ((size_t)-1) / size < nmemb)
-	{
+	if (count == 0 || size == 0)
+    		return malloc(1);
+	if (((size_t)-1) / size < count)
 		return (NULL);
-	}
-	ptr = malloc(size * nmemb);
+	ptr = malloc(size * count);
 	if (!ptr)
 		return (NULL);
-	ft_bzero(ptr, size * nmemb);
+	ft_bzero(ptr, size * count);
 	return (ptr);
 }
-/*
-int	main(void)
-{
-	char	*ptr;
-	int	i;
-
-	i = 0;
-	i++;
-	ptr = ft_calloc((size_t) -1 , (size_t) - 1);
-	free (ptr);
-}*/
