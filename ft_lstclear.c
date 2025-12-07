@@ -14,14 +14,15 @@
 
 void ft_lstclear(t_list **lst, void (*del)(void *))
 {
-    t_list  *current = *lst;
+    t_list  *current;
     
     if(!lst || !del)
         return;
-    while(current != NULL)
+
+    while(*lst)
     {
+	current = (*lst)->next;
         ft_lstdelone(*lst, del);
         *lst = current;
     }
-    free(*lst);
 }

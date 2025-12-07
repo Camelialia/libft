@@ -20,12 +20,13 @@ char	*ft_strdup(const char *s)
 
 	i = 0;
 	size = ft_strlen((char *)s);
-	ptr = malloc(sizeof(char) * size);
+	ptr = malloc(sizeof(char) * (size + 1));
 	while (i < size)
 	{
 		ptr[i] = s[i];
 		i++;
 	}
+	ptr[i] = '\0';
 	return (ptr);
 }
 

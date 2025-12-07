@@ -42,6 +42,11 @@ char	*ft_strtrim(char const *s1, char const *set)
 		i++;
 	ptr = (char *)s1;
 	start = i;
+	if (start == len)
+	{
+		ptr = ft_strdup("");
+		return (ptr);
+	}
 	i = 0;
 	while (ft_is(s1[len - i - 1], (char *)set) == 1)
 		i++;

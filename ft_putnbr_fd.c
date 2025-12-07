@@ -14,9 +14,11 @@
 
 void	ft_putnbr_fd(int n, int fd)
 {
-	if (n == -2147483647)
+	char	c;
+
+	if (n == -2147483648)
 	{
-		write(fd, "-2147483647", 11);
+		write(fd, "-2147483648", 11);
 		return ;
 	}
 	if (n < 0)
@@ -28,6 +30,6 @@ void	ft_putnbr_fd(int n, int fd)
 	{
 		ft_putnbr_fd(n / 10, fd);
 	}
-	n = (n % 10) + 48;
-	write(fd, &n, 1);
+	c = (n % 10) + 48;
+	write(fd, &c, 1);
 }
