@@ -22,13 +22,12 @@ static int count_len(int n)
 	if (n <= 0)
 		len = 1;
 	if (n < 0)
-        	nb = -nb;
-    	while(nb >= 10)
+        	nb = -n;
+    	while(nb > 0)
     	{
         	nb = nb / 10;
         	len++;    
     	}
-	len++;
     	return(len);
 }
 
@@ -36,41 +35,30 @@ char    *ft_itoa(int n)
 {
 	char *s;
 	int len;
-	int i;
 	unsigned int	nb;
 
-	nb = n;
 	len = count_len(n);
-	i = len - 1;
 	s = malloc(sizeof(char) * (len + 1));
 	if (!s)
 		return (NULL);
+	s[len] = '\0';
 	if (n == 0)
 	{
         	s[0] = '0';
-       		s[1] = '\0';
-        	return s;
+        	return (s);
     	}
 	if (n < 0)
 	{
-		nb = -nb;
+		nb = -n;
 		s[0] = '-';
-		while(i > 0)
-        	{
-                	s[i] = (nb % 10) + '0';
-                	nb = nb / 10;
-                	i--;
-        	}
 	}
 	else
-	{
-		while(i >= 0)
-    		{
-        		s[i] = (nb % 10) + '0';
-        		nb = nb / 10;
-			i--;
-    		}
-	}
-	s[len] = '\0';
+		nb = n;
+	while(nb > 0)
+    	{
+		len--;
+        	s[len] = (nb % 10) + '0';
+        	nb = nb / 10;
+    	}
 	return(s);
 }

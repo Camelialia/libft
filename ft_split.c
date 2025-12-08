@@ -43,54 +43,56 @@ static int	count_words(char const *s, char c)
 	return (count_words);
 }
 
-static int	fill(char **ptr, char const *s, char c, int i, int k)
+static int	free_all(char **ptr, int i)
 {
-	int	j;
-
-	j = 0;
-	while (s[k] != c && s[k] != '\0')
-	{
-		ptr[i][j] = s[k];
-		j++;
-		k++;
+	while (i > 0)
+	{       
+		i--;
+		free(ptr[i]);
 	}
-	ptr[i][j] = '\0';
-	return (k);
+	free(ptr);
+	return (0);
+}
+
+static int	fill_split(char **ptr, char const *s, char c, int count)
+{
+	int	i;
+	int	j;
+	int	k;
+
+	i = 0;
+	k = 0;
+	while (i < count)
+    {
+		j = 0;
+		while (s[k] && s[k] == c)
+			k++;
+		ptr[i] = malloc(sizeof(char) * (len_word(s, c, k) + 1));
+		if (!ptr[i])
+			return(free_all(ptr, i));
+		while (s[k] && s[k] != c)       
+			ptr[i][j++] = s[k++];
+		ptr[i][j] = '\0';
+		i++;
+    }
+	ptr[i] = NULL;
+	return (1);
 }
 
 char	**ft_split(char const *s, char c)
 {
 	char	**ptr;
 	int		count;
-	int		i;
-	int		k;
+	int		result;
 
 	if(!s)
 		return(NULL);
-	i = 0;
-	k = 0;
 	count = count_words(s, c);
 	ptr = malloc(sizeof(char *) * (count + 1));
 	if (!ptr)
 		return (NULL);
-	while (i < count)
-	{
-		while (s[k] && s[k] == c)
-			k++;
-		ptr[i] = malloc(sizeof(char) * (len_word(s, c, k) + 1));
-        	if (!ptr[i])
-        	{
-            		while (i > 0)
-			{
-				i--;
-                		free(ptr[i]);
-			}
-            		free(ptr);
-            		return (NULL);
-        	}
-		k = fill(ptr, s, c, i, k);
-		i++;
-	}
-	ptr[i] = NULL;
+	result = fill_split(ptr, s ,c, count);
+	if(result == 0)
+		return(NULL);
 	return (ptr);
 }
